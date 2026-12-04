@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Connector Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hub-app">
+    <header class="hub-head">
+      <div class="hub-title-row">
+        <span class="hub-badge">3-TOOL LEAN GATEWAY</span>
+        <h1>MCP Connector Hub</h1>
+      </div>
+      <div class="savings-pill" id="savings-pill">93% context saved</div>
+    </header>
+
+    <div class="hub-tabs" role="tablist">
+      <button type="button" class="htab is-on" data-tab="topology">Hub &amp; Spokes</button>
+      <button type="button" class="htab" data-tab="console">Live JSON-RPC</button>
+      <button type="button" class="htab" data-tab="config">Harness Config</button>
+    </div>
+
+    <section class="hpanel" id="tab-topology">
+      <div class="meter-card">
+        <div class="meter-grid">
+          <div>
+            <div class="m-label">Direct MCP (all schemas loaded)</div>
+            <div class="m-val m-bad" id="direct-tokens">10,800 tok</div>
+            <div class="m-sub" id="direct-tools">45 schemas in context</div>
+          </div>
+          <div>
+            <div class="m-label">Lean Hub (hub-and-spoke)</div>
+            <div class="m-val m-good">680 tok</div>
+            <div class="m-sub">3 tools (connectors, tools, call)</div>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+      </div>
+
+      <div class="block-label">Connected Harnesses (agent-agnostic)</div>
+      <div class="chip-row" id="harness-row"></div>
+
+      <div class="block-label">Spoke Connectors (toggle to recalculate context)</div>
+      <div class="spoke-grid" id="spoke-grid"></div>
+    </section>
+
+    <section class="hpanel" id="tab-console" hidden>
+      <div class="rpc-bar">
+        <select id="rpc-spoke" aria-label="Choose spoke"></select>
+        <button type="button" class="rbtn" id="btn-connectors">hub_connectors</button>
+        <button type="button" class="rbtn" id="btn-tools">hub_tools</button>
+        <button type="button" class="rbtn rbtn-primary" id="btn-call">hub_call</button>
+      </div>
+      <div class="rpc-out">
+        <div class="rpc-meta" id="rpc-meta">Click any gateway tool above to inspect its JSON-RPC response.</div>
+        <pre id="rpc-pre">{
+  "jsonrpc": "2.0",
+  "result": {
+    "gateway": "mcp-connector-hub",
+    "toolsExposedToAgent": 3
+  }
+}</pre>
+      </div>
+    </section>
+
+    <section class="hpanel" id="tab-config" hidden>
+      <div class="cfg-head">
+        <select id="cfg-harness" aria-label="Choose agent harness">
+          <option value="claude">Claude Code (~/.claude.json)</option>
+          <option value="antigravity">Antigravity (mcp_config.json)</option>
+          <option value="codex">Codex (~/.codex/config.toml)</option>
+          <option value="vscode">VS Code (.vscode/mcp.json)</option>
+        </select>
+        <button type="button" class="rbtn rbtn-primary" id="cfg-copy">Copy config</button>
+      </div>
+      <pre class="cfg-pre" id="cfg-pre"></pre>
+    </section>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
