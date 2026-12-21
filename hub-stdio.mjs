@@ -7,19 +7,88 @@
  *   - hub_call: invoke a tool on a chosen spoke
  */
 import fs from 'fs';
+import { randomUUID } from 'node:crypto';
 import path from 'path';
 import readline from 'readline';
 import { fileURLToPath } from 'url';
+import { connectSpoke } from './stdio-spoke.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = process.env.HUB_CONFIG
-  ? path.resolve(root, process.env.HUB_CONFIG)
+  ? path.resolve(process.env.HUB_CONFIG)
   : fs.existsSync(path.join(root, 'hub.config.json'))
     ? path.join(root, 'hub.config.json')
     : path.join(root, 'hub.config.example.json');
 
-function loadConfig() {
-  try { return JSON.parse(fs.readFileSync(cfgPath, 'utf8')); } catch { return { spokes: [] }; }
+const config = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+const spokes = new Map(config.spokes.map(spoke => [spoke.id, spoke]));
+const sessions = new Map();
+const catalog = new Map(config.spokes.map(spoke => [spoke.id, spoke.tools ?? []]));
+const cachePath = config.cacheFile ? path.resolve(path.dirname(cfgPath), config.cacheFile) : null;
+if (cachePath) {
+  try {
+    const saved = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+    for (const [id, tools] of Object.entries(saved)) {
+      if (catalog.has(id) && Array.isArray(tools)) catalog.set(id, tools);
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.error('Could not read MCP discovery cache:', error.message);
+  }
+}
+function persistCatalog() {
+  if (!cachePath) return;
+  const temporary = cachePath + '.' + randomUUID();
+  try {
+    fs.mkdirSync(path.dirname(cachePath), { recursive: true, mode: 0o700 });
+    fs.writeFileSync(temporary, JSON.stringify(Object.fromEntries(catalog)), { flag: 'wx', mode: 0o600 });
+    fs.renameSync(temporary, cachePath);
+  } catch (error) { console.error('Could not save MCP discovery cache:', error.message); }
+  finally { if (fs.existsSync(temporary)) fs.rmSync(temporary, { force: true }); }
+}
+const idleMs = config.idleMs ?? 60_000;
+const timeoutMs = config.timeoutMs ?? 15_000;
+for (const limit of [idleMs, timeoutMs]) {
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 2_147_483_647) throw new Error('Invalid timeout');
+}
+
+async function callSpoke(spoke, args) {
+  if (spoke.parked) throw new Error('Connector is parked');
+  if (spoke.transport !== 'stdio' || !spoke.command) throw new Error('Configure a local stdio command');
+  let session = sessions.get(spoke.id);
+  if (!session || session.client.closed) {
+    clearTimeout(session?.timer);
+    const client = connectSpoke(spoke, path.dirname(cfgPath), timeoutMs);
+    session = { client, calls: 0 };
+    sessions.set(spoke.id, session);
+    session.ready = client.ready.then(async () => {
+      const tools = [];
+      const cursors = new Set();
+      let cursor;
+      do {
+        const page = await client.request('tools/list', cursor ? { cursor } : {});
+        tools.push(...page.tools);
+        cursor = page.nextCursor;
+        if (cursors.has(cursor)) throw new Error('Repeated tool-list cursor');
+        cursors.add(cursor);
+      } while (cursor);
+      catalog.set(spoke.id, tools);
+      persistCatalog();
+    }).catch(error => { client.close(); throw error; });
+  }
+  clearTimeout(session.timer);
+  session.calls++;
+  try {
+    await session.ready;
+    return await session.client.request('tools/call', { name: args.tool, arguments: args.arguments ?? {} });
+  } finally {
+    if (--session.calls === 0 && sessions.get(spoke.id) === session) {
+      session.timer = setTimeout(() => {
+        session.client.close();
+        sessions.delete(spoke.id);
+      }, idleMs);
+      session.timer.unref();
+    }
+  }
 }
 
 const GATEWAY_TOOLS = [
@@ -61,15 +130,21 @@ function respondError(id, code, message) {
 }
 
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
-rl.on('line', line => {
+rl.on('close', () => {
+  for (const session of sessions.values()) session.client.close();
+});
+rl.on('line', async line => {
   if (!line.trim()) return;
   let req;
-  try { req = JSON.parse(line); } catch { return; }
+  try { req = JSON.parse(line); } catch { return respondError(null, -32700, 'Invalid JSON'); }
+  if (!req || req.jsonrpc !== '2.0' || typeof req.method !== 'string') return respondError(req?.id ?? null, -32600, 'Invalid request');
   const { id, method, params = {} } = req;
 
+  if (id === undefined) return;
+  if (method === 'ping') return respond(id, {});
   if (method === 'initialize') {
     return respond(id, {
-      protocolVersion: '2024-11-05',
+      protocolVersion: ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'].includes(params?.protocolVersion) ? params.protocolVersion : '2024-11-05',
       capabilities: { tools: {} },
       serverInfo: { name: 'mcp-connector-hub', version: '1.0.0' }
     });
@@ -78,36 +153,28 @@ rl.on('line', line => {
     return respond(id, { tools: GATEWAY_TOOLS });
   }
   if (method === 'tools/call') {
-    const cfg = loadConfig();
-    const { name, arguments: args = {} } = params;
+    const { name, arguments: args = {} } = params ?? {};
+    if (!args || typeof args !== 'object') return respondError(id, -32602, 'Expected tool arguments');
     if (name === 'hub_connectors') {
-      const list = (cfg.spokes || []).map(s => ({
-        id: s.id, name: s.name, transport: s.transport, toolCount: (s.tools || []).length, description: s.description
-      }));
-      return respond(id, { content: [{ type: 'text', text: JSON.stringify(list, null, 2) }] });
+      return respond(id, asText([...spokes.values()].map(spoke => ({
+        id: spoke.id, name: spoke.name, description: spoke.description, transport: spoke.transport,
+        status: spoke.parked ? 'parked' : sessions.has(spoke.id) && !sessions.get(spoke.id).client.closed ? 'loaded' : 'idle',
+        toolCount: catalog.get(spoke.id).length
+      }))));
     }
-    if (name === 'hub_tools') {
-      const spoke = (cfg.spokes || []).find(s => s.id === args.connector);
-      if (!spoke) return respondError(id, -32602, `Unknown connector: ${args.connector}`);
-      return respond(id, { content: [{ type: 'text', text: JSON.stringify({ connector: spoke.id, tools: spoke.tools || [] }, null, 2) }] });
+    if (!['hub_tools', 'hub_call'].includes(name)) return respondError(id, -32601, 'Unknown hub tool');
+    const spoke = spokes.get(args.connector);
+    if (!spoke) return respondError(id, -32602, 'Unknown connector');
+    if (name === 'hub_tools') return respond(id, asText({ connector: spoke.id, tools: catalog.get(spoke.id) }));
+    if (typeof args.tool !== 'string' || (args.arguments != null && (Array.isArray(args.arguments) || typeof args.arguments !== 'object'))) {
+      return respondError(id, -32602, 'Expected a tool name and an argument object');
     }
-    if (name === 'hub_call') {
-      const spoke = (cfg.spokes || []).find(s => s.id === args.connector);
-      if (!spoke) return respondError(id, -32602, `Unknown connector: ${args.connector}`);
-      return respond(id, {
-        content: [{
-          type: 'text',
-          text: JSON.stringify({
-            ok: true,
-            routedTo: spoke.id,
-            tool: args.tool,
-            command: spoke.command,
-            note: 'Configure your spoke transport handler or HTTP endpoint in hub.config.json to execute live calls.'
-          }, null, 2)
-        }]
-      });
-    }
-    return respondError(id, -32601, `Unknown tool: ${name}`);
+    try { return respond(id, await callSpoke(spoke, args)); }
+    catch (error) { return respond(id, { ...asText({ error: error.message }), isError: true }); }
   }
-  if (id !== undefined) respond(id, {});
+  respondError(id, -32601, 'Method not found');
 });
+
+function asText(value) {
+  return { content: [{ type: 'text', text: JSON.stringify(value) }] };
+}
