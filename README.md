@@ -1,52 +1,34 @@
 # MCP Connector Hub
 
-An agent-agnostic, harness-agnostic lean hub-and-spoke Model Context Protocol (MCP) gateway that exposes any number of spoke connectors through three on-demand tools (`hub_connectors`, `hub_tools`, `hub_call`).
+A local stdio MCP gateway with three tools for discovering and calling registered stdio connectors. Discovery uses offline catalog entries. The first call starts a spoke, and subsequent calls share its session until idle unload.
 
-Instead of registering dozens of MCP servers inside every coding agent and burning thousands of context tokens on unused tool schemas, each harness connects to one lean gateway. Credentials and spoke definitions stay in one central config so Claude Code, Codex, Antigravity, and VS Code all share the same connectors automatically.
-
-This standalone MIT-licensed edition is adapted from the private MCP gateway behind my [Digital Brain](https://brain.mohammed-km.in) setup, with private account keys and personal integrations removed so anyone can run it locally with zero package dependencies.
-
-[Try the demo](https://mcp.mohammed-km.in) · [Mohammed KM Projects](https://www.mohammed-km.in/projects)
+[Try the inspector demo](https://mcp.mohammed-km.in)
 
 ![MCP Connector Hub preview](docs/screenshot-desktop.png)
 
-## How it works
+## Run locally
 
-```mermaid
-flowchart LR
-  H1[Claude Code] --> G[Lean MCP Hub: 3 tools]
-  H2[Codex] --> G
-  H3[Antigravity] --> G
-  H4[VS Code] --> G
-  G -->|hub_tools / hub_call| S1[GitHub Spoke]
-  G -->|hub_tools / hub_call| S2[PostgreSQL Spoke]
-  G -->|hub_tools / hub_call| S3[Calendar / Slack / Custom Spokes]
+Requires Node.js 22. The sample needs no keys or npm dependencies.
+
+```sh
+npm test
+node hub-stdio.mjs
 ```
 
-## What is inside
+Set your MCP client's server command to `node` with the path to `hub-stdio.mjs` as its argument. Connect, then call `hub_connectors({})`, `hub_tools({connector: "sample"})` and `hub_call({connector: "sample", tool: "echo", arguments: {text: "hello"}})`. The example echoes the text and counts calls to demonstrate session reuse. The test executes the full sequence over stdio.
 
-- **3-Tool Lean Gateway (`hub-stdio.mjs`):** Standard JSON-RPC 2.0 MCP stdio server exposing only `hub_connectors`, `hub_tools`, and `hub_call` so agent context stays light regardless of how many spokes you add.
-- **Cross-Harness Config Sync (`sync-harnesses.mjs`):** Generates the single-entry lean MCP config for Claude Code, Codex, Antigravity, and VS Code so you wire each harness once.
-- **Interactive Inspector UI (`server.mjs` + `public/`):** Toggle harnesses and spoke servers, compare direct MCP vs. hub-and-spoke token usage, test live JSON-RPC discovery calls, and copy ready-to-paste harness configs.
+## Configure spokes
 
-## Run locally in 30 seconds
+Copy `hub.config.example.json` to `hub.config.json`, or set `HUB_CONFIG` to a config path. Set `id`, `transport: "stdio"`, `command`, `args` and optionally `cwd` relative to the config. `tools` seeds the offline catalog. The hub refreshes schemas during spoke startup and keeps them after the session unloads. Set `"cacheFile": "data/discovery.json"` at the top level to keep discoveries across hub restarts.
 
-Zero build step and zero npm dependencies (Node 18+):
+Set `"parked": true` to advertise a connector and its cached metadata while refusing execution. Set top-level `idleMs` or `timeoutMs` to override the 60-second idle and 15-second request limits. Spokes receive basic process variables and any explicitly named `envNames` or configured `env` values. Keep your config private if it contains credentials and only register commands you trust.
 
-```bash
-git clone https://github.com/mohd-km/mcp-connector-hub.git
-cd mcp-connector-hub
-npm run demo
-```
+## Connecting with sibling tools
 
-Then open `http://127.0.0.1:4175` in your browser.
-
-To generate `hub.config.json` and print the lean config snippets for your coding agents:
-
-```bash
-npm run setup
-npm run sync
-```
+- An [Agent Intent Router](https://github.com/mohd-km/agent-intent-router) host can map work packet `route.tools[].id` values to local connector IDs. Call `hub_tools({connector})`, then call `hub_call({connector, tool, arguments})` with the authorized arguments.
+- For [Agent Browser Bridge](https://github.com/mohd-km/agent-browser-bridge), add a spoke with `command: "node"`, `args: ["src/cli.js", "mcp"]`, `cwd: "../agent-browser-bridge"` and `env: { "BROWSER_MCP_ORIGINS": "https://example.org" }`. With connector ID `browser`, call `hub_call({connector: "browser", tool: "browser_read", arguments: {url: "https://example.org/"}})`.
+- [Live Voice Assistant](https://github.com/mohd-km/live-voice-assistant) takes a host-managed `sessionEndpoint` in `new LiveVoiceSession({ sessionEndpoint: "/api/voice-session" })`. Register the hub as a stdio server in that host's voice tool backend. Route a permitted voice tool to `hub_call` on the server and return the tool result to the voice provider. Keep the spoke process and credentials server-side.
+- Start the hub in the MCP-capable coding CLI that [Agent Engine](https://github.com/mohd-km/agent-engine) runs. Use `npm run sync` to see the generated MCP configurations, or manually set the client command to `node` and its argument to the path of `hub-stdio.mjs`. Launch work through `agent-mesh run "<request>"` with your configured CLI.
 
 ## License
 

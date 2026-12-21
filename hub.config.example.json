@@ -1,31 +1,13 @@
 {
   "spokes": [
     {
-      "id": "github",
-      "name": "GitHub",
+      "id": "sample",
+      "name": "Sample echo",
       "transport": "stdio",
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "description": "Repositories, issues, pull requests, and code search",
-      "tools": ["list_repos", "create_issue", "get_pull_request", "search_code"]
-    },
-    {
-      "id": "postgres",
-      "name": "PostgreSQL",
-      "transport": "stdio",
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-postgres"],
-      "description": "Read-only SQL queries and schema inspection",
-      "tools": ["query", "list_tables", "describe_table"]
-    },
-    {
-      "id": "filesystem",
-      "name": "Workspace Files",
-      "transport": "stdio",
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
-      "description": "Sandboxed file reads and directory listing",
-      "tools": ["read_file", "list_directory", "search_files"]
+      "command": "node",
+      "args": ["sample-spoke.mjs"],
+      "description": "Local echo tool that needs no credentials",
+      "tools": ["echo"]
     }
   ]
 }
