@@ -30,6 +30,12 @@ Set `"parked": true` to advertise a connector and its cached metadata while refu
 - [Live Voice Assistant](https://github.com/mohd-km/live-voice-assistant) takes a host-managed `sessionEndpoint` in `new LiveVoiceSession({ sessionEndpoint: "/api/voice-session" })`. Register the hub as a stdio server in that host's voice tool backend. Route a permitted voice tool to `hub_call` on the server and return the tool result to the voice provider. Keep the spoke process and credentials server-side.
 - Start the hub in the MCP-capable coding CLI that [Agent Engine](https://github.com/mohd-km/agent-engine) runs. Use `npm run sync` to see the generated MCP configurations, or manually set the client command to `node` and its argument to the path of `hub-stdio.mjs`. Launch work through `agent-mesh run "<request>"` with your configured CLI.
 
+## Public showcase
+
+The production showcase lives in `showcase/`. Serve that directory with any static server for local preview. The embedded simulation lives at `showcase/app/`. The standalone local inspector served by `npm run demo` still uses `public/`.
+
+Run `npm test` and `npm run build:showcase` to prepare the static Vercel Build Output for the existing `mcp-showcase` project. The build copies only the showcase directory into the upload.
+
 ## License
 
 MIT
