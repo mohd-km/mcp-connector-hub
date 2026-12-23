@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-lg1" />
-  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-lg1" />
-  <link rel="stylesheet" href="/styles.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-f1" />
+  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-f1" />
+  <link rel="stylesheet" href="/styles.css?v=20261223-f1" />
 </head>
 <body>
   <header class="mkm-topbar">
@@ -45,9 +45,7 @@
       <div class="container">
         <div class="eyebrow">Open-source demo</div>
         <h1 class="hero-title">MCP Connector Hub</h1>
-        <p class="hero-thesis">I used to repeat the same setup whenever I wanted another AI app to use my tools. I built a local hub for apps that support the Model Context Protocol, a common way for software to list and request tools.</p>
-        <p class="hero-thesis">An assistant can browse a saved directory before starting a connection. A calendar request starts only the calendar connector. A second request can reuse it, and the hub closes the idle connection while keeping the directory available.</p>
-        <p class="hero-note">Call the sample tool twice. Its counter shows that the second request used the same running process. Stop the connection and check which tools you can still find.</p>
+        <p class="hero-thesis">MCP Connector Hub is a local service that lets AI apps discover and use tools through the Model Context Protocol with one shared setup. An assistant can browse the directory before it connects to a tool. The hub starts a connection when requested, reuses it for later calls and closes it when idle while keeping the directory available.</p>
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Explore the demo</a>
         </div>
@@ -61,7 +59,7 @@
             <div class="section-kicker">INTERACTIVE PROTOTYPE</div>
             <h2 class="section-title">Compare what the assistant loads at startup</h2>
           </div>
-          <p class="section-desc">The startup comparison uses sample counts for the amount of tool information an assistant receives.</p>
+          <p class="section-desc">The startup comparison shows how much tool information an assistant receives. Call the sample tool twice to see it reuse a connection, then stop the connection and check which tools are still listed.</p>
         </div>
 
         <div class="device-stage">
@@ -227,6 +225,6 @@
       } catch {}
     });
   </script>
-  <script defer src="/section-nav.js?v=20261223-lg1"></script>
+  <script defer src="/section-nav.js?v=20261223-f1"></script>
 </body>
 </html>

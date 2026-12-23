@@ -15,7 +15,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter'
 .hero { padding: 56px 0 44px; }
 .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
 .hero-title { font-family: 'Caudex', Georgia, serif; font-size: clamp(32px, 5vw, 48px); line-height: 1.12; font-weight: 700; margin: 0 0 16px; letter-spacing: -0.02em; }
-.hero-thesis { max-width: 680px; font-size: 16.5px; line-height: 1.65; color: #363633; margin: 0 0 14px; }
+.hero-thesis { max-width: 680px; font-size: 16px; line-height: 1.65; color: #363633; margin: 0 0 14px; }
 .hero-note { max-width: 680px; font-size: 14px; line-height: 1.6; color: var(--muted); padding: 12px 15px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); margin: 0 0 24px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--border); cursor: pointer; }
@@ -27,7 +27,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter'
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
 .section-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
 .section-title { font-family: 'Caudex', Georgia, serif; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; margin: 0; }
-.section-desc { max-width: 440px; font-size: 14.5px; line-height: 1.55; color: var(--muted); margin: 0; }
+.section-desc { max-width: 440px; font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
 
 /* Realistic Desktop Window / Mobile Phone Device Frame */
 .device-stage { display: flex; justify-content: center; }
@@ -101,7 +101,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter'
 .surface-card p {
   font-family: 'Inter', sans-serif;
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color: #475569;
 }
@@ -123,10 +123,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Inter'
 
 /* Keep both destinations together at the foot of each card. */
 .surface-card { display: flex; flex-direction: column; min-width: 0; }
-.surface-card p { font-size: 15px; line-height: 1.55; }
+.surface-card p { font-size: 15px; line-height: 1.6; }
 .hero .hero-text { width: 100%; max-width: none; }
 .hero :is(.hero-thesis, .hero-subtitle, .hero-note) {
-  max-width: 912px; font-size: 17px; line-height: 1.6; text-wrap: wrap;
+  max-width: 912px; text-wrap: wrap;
 }
 .hero .hero-note { font-size: 16px; }
 
