@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <title>MCP Connector Hub | Mohammed KM</title>
-  <meta name="description" content="I used to set up email, calendars, files, databases and web services separately in every AI app. Now I connect each service once. Any coding assistant or chat app that supports MCP, a shared way for apps to request tools, can use the same hub." />
+  <meta name="description" content="Browse a local Model Context Protocol tool directory, start only the required connector and reuse its running process." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-m2" />
-  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-m2" />
-  <link rel="stylesheet" href="/styles.css?v=20261223-m2" />
+  <link rel="stylesheet" href="/mkm-topbar.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/mkm-typography.css?v=20261223-lg1" />
+  <link rel="stylesheet" href="/styles.css?v=20261223-lg1" />
 </head>
 <body>
   <header class="mkm-topbar">
@@ -45,9 +45,9 @@
       <div class="container">
         <div class="eyebrow">Open-source demo</div>
         <h1 class="hero-title">MCP Connector Hub</h1>
-        <p class="hero-thesis">I used to set up email, calendars, files, databases and web services separately in every AI app. Now I connect each service once. Any coding assistant or chat app that supports MCP, a shared way for apps to request tools, can use the same hub.</p>
-        <p class="hero-thesis">The hub gives the assistant a short directory. For a scheduling question, it loads the calendar tools on demand. The other services stay idle, so the app starts quickly and leaves more room for the conversation.</p>
-        <p class="hero-note">Compare the two startup totals below, then simulate a call twice to see the connection reused.</p>
+        <p class="hero-thesis">I used to repeat the same setup whenever I wanted another AI app to use my tools. I built a local hub for apps that support the Model Context Protocol, a common way for software to list and request tools.</p>
+        <p class="hero-thesis">An assistant can browse a saved directory before starting a connection. A calendar request starts only the calendar connector. A second request can reuse it, and the hub closes the idle connection while keeping the directory available.</p>
+        <p class="hero-note">Call the sample tool twice. Its counter shows that the second request used the same running process. Stop the connection and check which tools you can still find.</p>
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Explore the demo</a>
         </div>
@@ -61,7 +61,7 @@
             <div class="section-kicker">INTERACTIVE PROTOTYPE</div>
             <h2 class="section-title">Compare what the assistant loads at startup</h2>
           </div>
-          <p class="section-desc">The demo compares how much text an assistant loads at startup. Try a call, repeat it and stop the idle connection.</p>
+          <p class="section-desc">The startup comparison uses sample counts for the amount of tool information an assistant receives.</p>
         </div>
 
         <div class="device-stage">
@@ -90,23 +90,23 @@
             <div class="section-kicker">HOW IT WORKS</div>
             <h2 class="section-title">How the hub handles a request</h2>
           </div>
-          <p class="section-desc">The hub separates finding a tool from starting the service that runs it.</p>
+          <p class="section-desc">Each compatible app points to one local hub. It can list connections, inspect a tool’s inputs and request a run. Updating a connector’s settings in the hub saves repeating the edit in each app.</p>
         </div>
         <div class="beats">
           <div class="beat-card">
             <span class="beat-num">1</span>
             <h3>Connect each service once</h3>
-            <p>The hub keeps connection settings and credentials in one place. Each app points to the hub, so changing a service address takes one edit across all your apps.</p>
+            <p>Connection settings are stored in the local hub.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">2</span>
             <h3>Load only the instructions needed</h3>
-            <p>An assistant starts with three actions. It can list services, inspect the tools for one service and call a tool. A saved directory lets it browse without starting every service.</p>
+            <p>The saved directory lets a client inspect tools without starting their connectors.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">3</span>
             <h3>Reuse the connection</h3>
-            <p>The first call starts the selected service. A second call can use the same connection. After a quiet period the hub stops the service and keeps its directory available for the next request.</p>
+            <p>The hub can close an idle connector process while leaving the tool directory available.</p>
           </div>
         </div>
       </div>
@@ -121,7 +121,7 @@
           <article class="surface-card" style="--card-accent: #1d4ed8;">
             <div>
               <h3>Agent Browser Bridge</h3>
-              <p>Read a web page without disturbing your open tabs.</p>
+              <p>Read a public page directly or give an interactive form its own tab.</p>
             </div>
             <div class="tool-actions">
               <a class="mkm-view" href="https://browser.mohammed-km.in">View</a>
@@ -227,6 +227,6 @@
       } catch {}
     });
   </script>
-  <script defer src="/section-nav.js?v=20261223-m2"></script>
+  <script defer src="/section-nav.js?v=20261223-lg1"></script>
 </body>
 </html>
