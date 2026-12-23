@@ -10,7 +10,7 @@ const SPOKES = [
   { id: 'postgres', name: 'PostgreSQL', tools: ['query_readonly', 'list_tables', 'describe_table', 'explain_plan'], desc: 'SQL reads and schema inspection', on: true, state: 'cached', calls: 0 },
   { id: 'calendar', name: 'Calendar', tools: ['list_events', 'create_event', 'find_free_slots', 'update_event', 'delete_event'], desc: 'Schedule lookup and booking', on: true, state: 'cached', calls: 0 },
   { id: 'notion', name: 'Notion', tools: ['search_pages', 'read_page', 'append_block', 'query_database', 'update_row', 'create_page'], desc: 'Project trackers and docs', on: true, state: 'cached', calls: 0 },
-  { id: 'browser', name: 'Browser Bridge', tools: ['open_tab', 'extract_text', 'fill_form', 'close_tab'], desc: 'Optional MCP adapter for Agent Browser Bridge', on: true, state: 'cached', calls: 0 },
+  { id: 'browser', name: 'Browser Bridge', tools: ['open_tab', 'extract_text', 'fill_form', 'close_tab'], desc: 'Optional browser connector for Agent Browser Bridge', on: true, state: 'cached', calls: 0 },
   { id: 'linear', name: 'Linear', tools: ['list_issues', 'create_issue', 'update_status', 'list_cycles', 'add_comment'], desc: 'Sprint issues (parked connector)', on: false, state: 'parked', calls: 0 }
 ];
 
