@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>MCP Connector Hub | Mohammed KM</title>
+  <meta name="description" content="Open-source agent-agnostic, harness-agnostic lean hub-and-spoke MCP gateway exposing any number of connectors through three on-demand tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/mkm-topbar.css" />
+  <link rel="stylesheet" href="/mkm-typography.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="mkm-topbar">
+    <div class="mkm-topbar-inner">
+      <div class="mkm-brand">
+        <span class="mkm-brand-mark" aria-hidden="true">
+          <img src="/icon.svg" alt="" width="24" height="24" />
+        </span>
+        <span class="mkm-brand-name">MCP Connector Hub</span>
+      </div>
+      <a class="mkm-topbar-projects" href="https://www.mohammed-km.in/projects" aria-label="View all projects">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="2" width="4.5" height="4.5" rx="1"/><rect x="2" y="9.5" width="4.5" height="4.5" rx="1"/><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1"/></svg>
+        <span>Projects</span>
+      </a>
+    </div>
+    <nav class="mkm-secnav" aria-label="Page sections">
+      <div class="mkm-secnav-inner">
+        <div class="mkm-secnav-track">
+          <span class="mkm-secnav-slider" aria-hidden="true"></span>
+          <a class="mkm-secnav-link is-active" href="#prototype">Interactive Prototype</a>
+          <a class="mkm-secnav-link" href="#how-it-works">How It Works</a>
+          <a class="mkm-secnav-link" href="#connected-tools">Connected Tools</a>
+          <a class="mkm-secnav-link" href="#open-source">Open-Source Repository</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">OPEN-SOURCE EDITION &middot; LEAN HUB-AND-SPOKE MCP GATEWAY</div>
+        <h1 class="hero-title">MCP Connector Hub</h1>
+        <p class="hero-thesis">
+            Connecting dozens of MCP servers directly to a coding agent burns thousands of context tokens on idle schemas before you ask a single question. I built this three-tool gateway for my own setup and open-sourced it so any agent can discover and call tools on demand.
+          </p>
+        <p class="hero-note">
+          <strong>Open-source edition:</strong> Adapted from the central MCP gateway behind my <a href="https://brain.mohammed-km.in" style="color:inherit;">Digital Brain</a> setup so Claude Code, Codex, Antigravity, and VS Code all share one lean connector hub. Private keys and personal integrations are stripped out so anyone can run it locally with zero dependencies.
+        </p>
+        <div class="hero-actions">
+          <a href="#prototype" class="btn btn-primary">Try the live interactive prototype</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">INTERACTIVE PROTOTYPE</div>
+            <h2 class="section-title">Inspect hub-and-spoke token savings live</h2>
+          </div>
+          <p class="section-desc">
+            Simulated browser preview of the real stdio lifecycle: offline cached discovery, lazy spoke startup on first real call, session reuse, idle stop, and parked connector state.
+          </p>
+        </div>
+
+        <div class="device-stage">
+          <div class="device-frame" style="max-width:780px;" aria-label="MCP Connector Hub interactive prototype">
+            <div class="device-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="window-address">mcp-connector-hub.local</div>
+              <span>MCP Gateway</span>
+            </div>
+            <div class="device-screen" style="height:640px;">
+              <iframe src="/app/index.html" title="MCP Connector Hub interactive prototype" loading="eager"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">HOW IT WORKS</div>
+            <h2 class="section-title">One lean gateway across every coding agent</h2>
+          </div>
+          <p class="section-desc">
+            Add a new spoke once in hub.config.json and every connected harness gets access immediately without bloating its startup prompt.
+          </p>
+        </div>
+        <div class="beats">
+          <div class="beat-card">
+            <span class="beat-num">1</span>
+            <h3>Three on-demand gateway tools</h3>
+            <p>Every agent only loads hub_connectors, hub_tools, and hub_call at startup. Full spoke tool schemas load only when a task actually needs that connector.</p>
+          </div>
+          <div class="beat-card">
+            <span class="beat-num">2</span>
+            <h3>Agent- and harness-agnostic</h3>
+            <p>Claude Code, Codex, Antigravity, and VS Code all point to the same local stdio gateway. Credentials stay in one central .env instead of scattered client configs.</p>
+          </div>
+          <div class="beat-card">
+            <span class="beat-num">3</span>
+            <h3>Zero dependencies, instant setup</h3>
+            <p>Plain Node.js JSON-RPC 2.0 stdio server with an interactive setup wizard, cross-harness config generator, and local visual inspector.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connected-tools" class="section section-bordered" aria-labelledby="connected-tools-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="connected-tools-heading" class="section-title">Connected Tools</h2>
+        </div>
+        <div class="surfaces-grid">
+          <article class="surface-card" style="--card-accent: #1d4ed8;">
+            <div>
+              <h3>Agent Browser Bridge</h3>
+              <p>Use browser tools through the same gateway other agent tools use.</p>
+            </div>
+            <div><a href="https://browser.mohammed-km.in" class="surface-btn" target="_blank" rel="noopener noreferrer">View</a></div>
+          </article>
+          <article class="surface-card" style="--card-accent: #0f766e;">
+            <div>
+              <h3>Agent Intent Router</h3>
+              <p>Route each request to the right tools and context for the task.</p>
+            </div>
+            <div><a href="https://router.mohammed-km.in" class="surface-btn" target="_blank" rel="noopener noreferrer">View</a></div>
+          </article>
+          <article class="surface-card" style="--card-accent: #4f46e5;">
+            <div>
+              <h3>Live Voice Assistant</h3>
+              <p>See how spoken requests reach connected tools from a browser session.</p>
+            </div>
+            <div><a href="https://talk.mohammed-km.in" class="surface-btn" target="_blank" rel="noopener noreferrer">View</a></div>
+          </article>
+          <article class="surface-card" style="--card-accent: #7c3aed;">
+            <div>
+              <h3>Agentic Commerce &amp; Booking Engine</h3>
+              <p>Explore how agents find services and make bookings through a common interface.</p>
+            </div>
+            <div><a href="https://commerce.mohammed-km.in" class="surface-btn" target="_blank" rel="noopener noreferrer">View</a></div>
+          </article>
+          <article class="surface-card" style="--card-accent: #047857;">
+            <div>
+              <h3>Multi-Node Agent Engine</h3>
+              <p>See how the engine dispatches work across machines and agent runtimes.</p>
+            </div>
+            <div><a href="https://engine.mohammed-km.in" class="surface-btn" target="_blank" rel="noopener noreferrer">View</a></div>
+          </article>
+          <article class="surface-card" style="--card-accent: #b45309;">
+            <div>
+              <h3>Digital Brain Architecture</h3>
+              <p>Explore the portable memory and routing behind the connected tools.</p>
+            </div>
+            <div><a href="https://brain.mohammed-km.in" class="surface-btn" target="_blank" rel="noopener noreferrer">View</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="open-source" class="section section-bordered" aria-labelledby="open-source-heading">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 id="open-source-heading">Open-Source Repository</h2>
+            <p>Standalone MIT-licensed MCP gateway adapted from my Digital Brain stack. Zero npm dependencies and ready to wire into any MCP-compatible agent.</p>
+            <div class="clone-row">
+              <code id="clone-cmd">git clone https://github.com/mohd-km/mcp-connector-hub.git</code>
+              <button type="button" class="copy-btn" id="copy-btn">Copy</button>
+            </div>
+          </div>
+          <a href="https://github.com/mohd-km/mcp-connector-hub" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Open-Source Code on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('copy-btn').addEventListener('click', async e => {
+      const btn = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(document.getElementById('clone-cmd').textContent);
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+      } catch {}
+    });
+  </script>
+  <script defer src="/section-nav.js"></script>
+</body>
+</html>

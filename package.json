@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Agent-agnostic, harness-agnostic lean hub-and-spoke MCP gateway that exposes any number of MCP connectors through three on-demand tools.",
   "scripts": {
+    "build:showcase": "node scripts/build-showcase.mjs",
     "demo": "node server.mjs",
     "start": "node hub-stdio.mjs",
     "sync": "node sync-harnesses.mjs",

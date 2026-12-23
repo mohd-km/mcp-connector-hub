@@ -1,0 +1,55 @@
+:root {
+  --bg: #f7f8f6;
+  --surface: #ffffff;
+  --ink: #111613;
+  --muted: #5a665f;
+  --border: #dfe4e0;
+  --accent: #185a44;
+  --accent-soft: #eaf5f0;
+  --danger: #b43c2c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
+[hidden] { display: none !important; }
+.hub-app { padding: 14px; max-width: 760px; margin: 0 auto; }
+.hub-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.hub-badge { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); background: var(--accent-soft); padding: 3px 8px; border-radius: 999px; display: inline-block; margin-bottom: 4px; }
+.hub-head h1 { margin: 0; font-size: 19px; font-weight: 700; }
+.savings-pill { background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+
+.hub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #e9eeea; padding: 4px; border-radius: 11px; margin-bottom: 14px; }
+.htab { border: 0; background: transparent; padding: 8px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.htab.is-on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+.meter-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 13px; margin-bottom: 14px; }
+.meter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px; }
+.m-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.m-val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.m-bad { color: var(--danger); }
+.m-good { color: var(--accent); }
+.m-sub { font-size: 11.5px; color: var(--muted); }
+.bar-track { height: 7px; border-radius: 999px; background: #f2deda; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s; }
+
+.block-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.hchip { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.hchip.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.spoke-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 460px) { .spoke-grid { grid-template-columns: 1fr; } }
+.spoke-card { text-align: left; border: 1px solid var(--border); background: #fff; border-radius: 11px; padding: 10px 11px; cursor: pointer; transition: border-color 0.15s; }
+.spoke-card.is-on { border-color: var(--accent); background: #f9fdfb; }
+.spoke-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.spoke-tag { font-size: 10.5px; padding: 2px 6px; border-radius: 999px; background: #edf1ee; color: var(--muted); font-variant-numeric: tabular-nums; }
+.spoke-card.is-on .spoke-tag { background: var(--accent-soft); color: var(--accent); }
+.spoke-desc { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+.rpc-bar, .cfg-head { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; font-weight: 600; flex: 1; min-width: 140px; }
+.rbtn { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+.rbtn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.rpc-out { background: #121714; color: #e9f2ec; border-radius: 12px; padding: 12px; }
+.rpc-meta { font-size: 11.5px; color: #8ecaa9; margin-bottom: 8px; font-weight: 600; }
+pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.cfg-pre { background: #121714; color: #e9f2ec; border-radius: 12px; padding: 13px; }
