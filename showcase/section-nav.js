@@ -52,7 +52,15 @@
     }
 
     wasAtEnd = atPageEnd();
-    setActive(wasAtEnd ? sections.length - 1 : index);
+    if (wasAtEnd) {
+      // A section near the bottom can be visible even when the browser cannot align it with the header.
+      const requested = links.findIndex(link => link.hash === location.hash);
+      const requestedTop = sections[requested]?.getBoundingClientRect().top;
+      index = requestedTop >= header.offsetHeight - 2 && requestedTop < window.innerHeight
+        ? requested
+        : sections.length - 1;
+    }
+    setActive(index);
   }
 
   function updateHeaderOffset() {
