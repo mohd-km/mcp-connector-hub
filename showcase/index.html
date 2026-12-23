@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <title>MCP Connector Hub | Mohammed KM</title>
-  <meta name="description" content="Open-source agent-agnostic, harness-agnostic lean hub-and-spoke MCP gateway exposing any number of connectors through three on-demand tools." />
+  <meta name="description" content="I used to set up email, calendars, files, databases and web services separately in every AI app. Now I connect each service once. Any coding assistant or chat app that supports MCP, a shared way for apps to request tools, can use the same hub." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
@@ -45,8 +45,9 @@
       <div class="container">
         <div class="eyebrow">Open-source demo</div>
         <h1 class="hero-title">MCP Connector Hub</h1>
-        <p class="hero-thesis">Setting up the same tools in every coding app takes time. Connect them once, then explore the demo to see how each app finds the tools it needs.</p>
-        <p class="hero-note">The open-source edition includes a sample setup you can run on your computer.</p>
+        <p class="hero-thesis">I used to set up email, calendars, files, databases and web services separately in every AI app. Now I connect each service once. Any coding assistant or chat app that supports MCP, a shared way for apps to request tools, can use the same hub.</p>
+        <p class="hero-thesis">The hub gives the assistant a short directory. For a scheduling question, it loads the calendar tools on demand. The other services stay idle, so the app starts quickly and leaves more room for the conversation.</p>
+        <p class="hero-note">Compare the two startup totals below, then simulate a call twice to see the connection reused.</p>
         <div class="hero-actions">
           <a href="#prototype" class="btn btn-primary">Explore the demo</a>
         </div>
@@ -58,11 +59,9 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">INTERACTIVE PROTOTYPE</div>
-            <h2 class="section-title">Inspect hub-and-spoke token savings live</h2>
+            <h2 class="section-title">Compare what the assistant loads at startup</h2>
           </div>
-          <p class="section-desc">
-            Simulated browser preview of the real stdio lifecycle: offline cached discovery, lazy spoke startup on first real call, session reuse, idle stop, and parked connector state.
-          </p>
+          <p class="section-desc">The demo compares how much text an assistant loads at startup. Try a call, repeat it and stop the idle connection.</p>
         </div>
 
         <div class="device-stage">
@@ -89,27 +88,25 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">HOW IT WORKS</div>
-            <h2 class="section-title">One lean gateway across every coding agent</h2>
+            <h2 class="section-title">How the hub handles a request</h2>
           </div>
-          <p class="section-desc">
-            Add a new spoke once in hub.config.json and every connected harness gets access immediately without bloating its startup prompt.
-          </p>
+          <p class="section-desc">The hub separates finding a tool from starting the service that runs it.</p>
         </div>
         <div class="beats">
           <div class="beat-card">
             <span class="beat-num">1</span>
-            <h3>Three on-demand gateway tools</h3>
-            <p>Every agent only loads hub_connectors, hub_tools, and hub_call at startup. Full spoke tool schemas load only when a task actually needs that connector.</p>
+            <h3>Connect each service once</h3>
+            <p>The hub keeps connection settings and credentials in one place. Each app points to the hub, so changing a service address takes one edit across all your apps.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">2</span>
-            <h3>Agent- and harness-agnostic</h3>
-            <p>Claude Code, Codex, Antigravity, and VS Code all point to the same local stdio gateway. Credentials stay in one central .env instead of scattered client configs.</p>
+            <h3>Load only the instructions needed</h3>
+            <p>An assistant starts with three actions. It can list services, inspect the tools for one service and call a tool. A saved directory lets it browse without starting every service.</p>
           </div>
           <div class="beat-card">
             <span class="beat-num">3</span>
-            <h3>Zero dependencies, instant setup</h3>
-            <p>Plain Node.js JSON-RPC 2.0 stdio server with an interactive setup wizard, cross-harness config generator, and local visual inspector.</p>
+            <h3>Reuse the connection</h3>
+            <p>The first call starts the selected service. A second call can use the same connection. After a quiet period the hub stops the service and keeps its directory available for the next request.</p>
           </div>
         </div>
       </div>
@@ -190,7 +187,7 @@
         <div class="cta-box">
           <div>
             <h2 id="open-source-heading">Open-Source Repository</h2>
-            <p>Standalone MIT-licensed MCP gateway adapted from my Digital Brain stack. Zero npm dependencies and ready to wire into any MCP-compatible agent.</p>
+            <p>Run the hub locally with Node.js. The repository includes a sample service and setup instructions for compatible apps.</p>
             <div class="clone-row">
               <code id="clone-cmd">git clone https://github.com/mohd-km/mcp-connector-hub.git</code>
               <button type="button" class="copy-btn" id="copy-btn">Copy</button>
