@@ -13,6 +13,17 @@ import readline from 'readline';
 import { fileURLToPath } from 'url';
 import { connectSpoke } from './stdio-spoke.mjs';
 
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(
+    'Usage: node hub-stdio.mjs\n\n'
+    + 'Lean hub-and-spoke MCP stdio gateway (JSON-RPC 2.0 over stdin/stdout).\n'
+    + 'Exposes three tools: hub_connectors, hub_tools, hub_call.\n\n'
+    + 'Environment:\n'
+    + '  HUB_CONFIG  Path to hub config JSON (defaults to hub.config.json or hub.config.example.json)'
+  );
+  process.exit(0);
+}
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const cfgPath = process.env.HUB_CONFIG
   ? path.resolve(process.env.HUB_CONFIG)

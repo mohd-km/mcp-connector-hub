@@ -11,6 +11,8 @@ A local stdio MCP gateway with three tools for discovering and calling registere
 Requires Node.js 22. The sample needs no keys or npm dependencies.
 
 ```sh
+git clone https://github.com/mohd-km/mcp-connector-hub.git
+cd mcp-connector-hub
 npm test
 node hub-stdio.mjs
 ```
